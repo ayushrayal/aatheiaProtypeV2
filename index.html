@@ -77,14 +77,19 @@ html[data-who=her] .who::before{transform:translateX(58px)}
 .open .nav.day .who::before{background:#fff}.open .nav.day .who [aria-pressed=true]{color:var(--ink)}
 
 /* ---------- opening: hero becomes the slow story ---------- */
-.stagewrap{position:relative;height:680svh;background:#5d7289}
+.stagewrap{position:relative;height:610svh;background:#5d7289}
 .stage{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;color:#fff}
-.panel{position:absolute;inset:0;overflow:hidden}
+.panel{position:absolute;inset:0;overflow:hidden;will-change:transform}
 .panel .w{position:absolute;inset:0;background:var(--w);opacity:0}.panel .w:first-child{opacity:1}
-.body{position:absolute;left:0;bottom:0;transform-origin:0 100%;will-change:transform;
-  -webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 2.2%);-webkit-mask-composite:source-in;
+.hold{position:absolute;inset:0;will-change:transform}
+.body{position:absolute;left:0;bottom:0;transform-origin:0 100%;will-change:transform}
+.lay{position:absolute;left:0;top:0;width:100%;height:calc(100%*(1 + var(--f,.2)));overflow:hidden}
+.lay.mv{-webkit-mask:linear-gradient(#000 calc(100%/(1 + var(--f,.2))),transparent);mask:linear-gradient(#000 calc(100%/(1 + var(--f,.2))),transparent)}
+.body img,.body video,.body canvas{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none}
+.lay>*{height:calc(100%/(1 + var(--f,.2)))!important}
+.lay.mv,.lay.mv>*{will-change:transform}
+.body img,.body video{-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 2.2%);-webkit-mask-composite:source-in;
   mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 2.2%);mask-composite:intersect}
-.body img,.body video{position:absolute;inset:0;width:100%;height:100%;max-width:none}
 .shade{position:absolute;inset:0;pointer-events:none;z-index:2}
 .shade.a{background:linear-gradient(rgba(31,52,64,.66),rgba(31,52,64,.3) 34%,transparent 56%,transparent 80%,rgba(31,52,64,.5))}
 .shade.b{opacity:0;background:linear-gradient(transparent 78%,rgba(31,52,64,.72)),linear-gradient(90deg,rgba(31,52,64,.7),rgba(31,52,64,.36) 30%,transparent 50%)}
@@ -102,8 +107,9 @@ html[data-who=her] .who::before{transform:translateX(58px)}
 .card{position:absolute;z-index:4;left:0;top:0;transform-origin:0 0;perspective:1400px;will-change:transform}
 .card .pg{position:absolute;inset:0;background:#fff;transform-origin:0 50%;box-shadow:0 26px 60px -20px rgba(15,30,40,.65);cursor:zoom-in;backface-visibility:hidden}
 .card .pg img{width:100%;height:100%}
-.wire{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
-.wire path{fill:none;stroke:#fff;stroke-width:1.25}.wire circle{fill:#fff}
+.wire{position:absolute;inset:0;z-index:4;pointer-events:none;visibility:hidden}
+.wire i{position:absolute;left:0;top:-.65px;width:100px;height:1.3px;background:#fff;box-shadow:0 0 3px rgba(31,52,64,.42);transform-origin:0 50%;will-change:transform}
+.wire b{position:absolute;left:-4.5px;top:-4.5px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(31,52,64,.18),0 1px 6px rgba(31,52,64,.5);will-change:transform}
 .say{position:absolute;z-index:3;left:var(--pad);bottom:clamp(112px,17svh,190px);width:min(31vw,500px)}
 .say>div,.cap>div{position:absolute;left:0;bottom:0;width:100%;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
 .say>.on,.cap>.on{visibility:visible;opacity:1;transition-delay:.12s}
@@ -145,7 +151,7 @@ html[data-who=her] .who::before{transform:translateX(58px)}
 .pager button:disabled{opacity:.35;cursor:default}
 .scene{perspective:2400px}
 .book{position:relative;width:min(100%,calc((100svh - 300px)*1.4147));margin-inline:auto;aspect-ratio:2204/1558;transform-style:preserve-3d}
-.shift{position:absolute;inset:0;transform:translateX(-25%);transition:transform .9s cubic-bezier(.45,.05,.2,1);transform-style:preserve-3d}
+.shift{position:absolute;inset:0;transform:translateX(-25%);transition:transform 1.15s cubic-bezier(.45,.03,.25,1);transform-style:preserve-3d}
 .shift.open{transform:none}
 .leaf{position:absolute;top:0;width:50%;height:100%;background:#fff;overflow:hidden;box-shadow:0 40px 70px -30px rgba(31,52,64,.5)}
 .leaf.l{left:0}.leaf.r{left:50%}.leaf:empty{visibility:hidden}
@@ -155,7 +161,7 @@ html[data-who=her] .who::before{transform:translateX(58px)}
 .flip{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;z-index:3}
 .flip>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;overflow:hidden}
 .flip>div:last-child{transform:rotateY(180deg)}
-.flip>div::after{content:"";position:absolute;inset:0;background:#1f3440;opacity:var(--d,0)}
+.flip s{position:absolute;inset:0;background:#1f3440;opacity:0;pointer-events:none}
 .rail2{display:flex;justify-content:center;gap:8px;margin-top:34px}
 .rail2 button{width:clamp(34px,3.6vw,58px);aspect-ratio:1102/1558;background:#fff;opacity:.55;transition:opacity .3s,transform .4s var(--out);overflow:hidden}
 .rail2 button img{width:100%;height:100%}
@@ -335,13 +341,13 @@ dialog button{position:sticky;top:12px;float:right;margin:12px 12px -60px 0;z-in
 @media(max-width:899px){
   :root{--h1:clamp(2.7rem,12.6vw,4.8rem);--h2:clamp(2.7rem,11.4vw,4.6rem)}
   .nav{height:60px;gap:8px}.nav nav,.nav>.btn{display:none}.nav .who{margin-left:auto}.burger{display:block}
-  .stagewrap{height:640svh}
+  .stagewrap{height:570svh}
   .hero-copy{display:block;padding:76px var(--pad) 0}
   .hero-copy h1{display:block}.hero-copy h1 span,.hero-copy h1 span+span{display:block;padding:0 0 .14em}
   .sub{padding:12px 0 0;font-size:1.06rem;line-height:1.38}.act small{font-size:.97rem}.act{padding:18px 0 0;gap:12px 13px}.act .btn{padding:0 25px}.act small{white-space:nowrap}
   .hfoot{bottom:12px;font-size:.84rem}
   .sheet{display:block;position:absolute;left:0;right:0;bottom:0;height:300px;background:#fff;z-index:2;transform:translateY(100%)}
-  .wire{display:none}.shade.b{display:none}
+  .shade.b{display:none}
   .say{color:var(--ink);left:var(--pad);right:var(--pad);width:auto;bottom:auto;top:calc(100% - 278px)}
   .say>div{top:0;bottom:auto}
   .say h2{font-size:clamp(2rem,8.8vw,2.8rem)}.say p{margin-top:10px;font-size:1.04rem;line-height:1.4}
@@ -353,13 +359,14 @@ dialog button{position:sticky;top:12px;float:right;margin:12px 12px -60px 0;z-in
   .gl{display:block;min-height:0}.scene,.rail2,.pager{display:none}
   .look{min-height:8.4em;margin-top:18px;border:0;padding-top:0}
   .gl>div>.look{display:none}.guide{padding-bottom:0}
-  .reader{display:block;position:relative;height:calc(100svh + var(--n,13)*44svh)}
+  .reader{display:block;position:relative;height:calc(100svh + var(--n,13)*48svh)}
   .rd{position:sticky;top:0;height:100svh;min-height:430px;display:flex;flex-direction:column;padding:76px var(--pad) max(16px,env(safe-area-inset-bottom))}
   .rdn{height:6.7em;flex:none}.rdn h3{font-size:1.55rem;margin-bottom:6px}.rdn p{font-size:1rem;line-height:1.4;max-width:40ch}
   .deck{position:relative;flex:1;min-height:0;container-type:size;touch-action:pan-y}
   .dk{position:absolute;left:50%;top:50%;height:min(100cqh,100cqw*1.4138);aspect-ratio:1102/1558;transform:translate(-50%,-50%);perspective:1500px}
-  .dk figure{position:absolute;inset:0;background:#fff;transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 0 1px rgba(31,52,64,.07),0 18px 34px -22px rgba(31,52,64,.6);visibility:hidden;will-change:transform}
-  .dk img{width:100%;height:100%}
+  .dk figure{position:absolute;inset:0;overflow:hidden;background:#fff;transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 0 1px rgba(31,52,64,.07),0 18px 34px -22px rgba(31,52,64,.6);visibility:hidden}
+  .dk figure.nr{will-change:transform}
+  .dk img{width:100%;height:100%}.dk s{position:absolute;inset:0;background:#1f3440;opacity:0;pointer-events:none}
   .rdb{flex:none;display:flex;align-items:center;gap:16px;height:52px;margin-top:10px;font-size:.95rem;font-variant-numeric:tabular-nums}
   .rdb i{flex:1;height:2px;background:#bccbd2;overflow:hidden}.rdb b{display:block;height:100%;background:var(--ink);transform-origin:0 0;transform:scaleX(0)}
   .rdb button{min-height:44px;text-decoration:underline;text-underline-offset:5px}
@@ -439,7 +446,7 @@ dialog button{position:sticky;top:12px;float:right;margin:12px 12px -60px 0;z-in
   <div class="stage">
     <div class="panel" id="pHim"></div><div class="panel" id="pHer"></div>
     <div class="shade a"></div><div class="shade b"></div>
-    <svg class="wire" aria-hidden="true"><path/><circle r="4.5"/></svg>
+    <div class="wire" aria-hidden="true"><i></i><i></i><b></b></div>
     <div class="hero-copy">
       <h1><span><i>Same person.</i></span> <span><i>Different impression.</i></span></h1>
       <p class="sub">A style guide made from your own photos. It tells you which haircut to ask for, which colours to wear and how your clothes should fit.</p>
@@ -592,7 +599,7 @@ const root = document.documentElement, calm = matchMedia('(prefers-reduced-motio
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
 const who = () => root.dataset.who, wide = () => innerWidth >= 900;
 const page = (b, n) => `${G}${b}-book/page-${n}.webp`;
-const track = (event, o) => (window.dataLayer = window.dataLayer || []).push({ event, version: 'v5.2', shown_for: who(), ...o });
+const track = (event, o) => (window.dataLayer = window.dataLayer || []).push({ event, version: 'v5.3', shown_for: who(), ...o });
 gsap.registerPlugin(ScrollTrigger, SplitText);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
@@ -619,7 +626,7 @@ document.addEventListener('click', e => { const a = e.target.closest('[data-cta]
 
 /* ---------- smooth wheel scrolling (touch stays native) ---------- */
 let lenis;
-if (!calm) { lenis = new Lenis({ lerp: .115, anchors: false }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+if (!calm) { lenis = new Lenis({ lerp: .1, wheelMultiplier: 1.1, anchors: false }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
 const goTo = y => lenis ? lenis.scrollTo(y, { duration: 1.1 }) : scrollTo(0, y);
 const topOf = el => el.getBoundingClientRect().top + scrollY;
 document.addEventListener('click', e => {
@@ -641,17 +648,28 @@ const P = {
     ['stages/female-03-outfit.webp', wall('#587388', '#688299', '#6a859a')], ['hero-film-after.webp', wall('#4d657a', '#607b8c', '#627e8f')]] }
 };
 for (const k in P) { const p = P[k];
-  $(p.el).innerHTML = p.img.map(i => `<div class="w" style="--w:${i[1]}"></div>`).join('') + `<div class="body" style="aspect-ratio:${p.r}">` + p.img.map((i, n) => `<img src="${A + i[0]}" alt="${n ? '' : p.alt}" decoding="async">`).join('') + '</div>';
-  p.panel = $(p.el); p.body = $('.body', p.panel); p.imgs = $$('img', p.body); p.walls = $$('.w', p.panel); p.load = p.img.map((_, i) => i ? 0 : 1); p.last = p.img.map(() => -1); p.imgs[0].fetchPriority = 'high';
+  $(p.el).innerHTML = p.img.map(i => `<div class="w" style="--w:${i[1]}"></div>`).join('') + `<div class="body" style="aspect-ratio:${p.r}">` + p.img.map((i, n) => `<div class="lay" style="--f:${k === 'her' && n === 3 ? .02 : .2}"><img src="${A + i[0]}" alt="${n ? '' : p.alt}" decoding="async"></div>`).join('') + '</div>'; $(p.el).innerHTML = `<div class="hold">${$(p.el).innerHTML}</div>`;
+  p.panel = $(p.el); p.body = $('.body', p.panel); p.imgs = $$('img', p.body); p.walls = $$('.w', p.panel); p.load = p.img.map((_, i) => i ? 0 : 1); p.v = p.img.map((_, i) => i ? 0 : 1); p.lays = $$('.lay', p.body); p.hold = $('.hold', p.panel); p.F = p.lays.map((_, i) => k === 'her' && i === 3 ? .02 : .2); p.imgs[0].fetchPriority = 'high';
 }
 const film = Object.assign(document.createElement('video'), { muted: true, playsInline: true, preload: 'auto', src: A + 'hero-before-after.mp4' });
 film.setAttribute('aria-hidden', 'true'); film.style.opacity = 0; P.her.body.append(film);
-function sweep(p, i, v) { // reveal layer i from the head down
-  if (p.last[i] === v) return; p.last[i] = v; const im = p.imgs[i], F = p === P.her && i === 3 ? .02 : .12, a = v * (1 + F) - F;
-  im.style.visibility = v <= 0 ? 'hidden' : 'visible';
-  im.style.webkitMask = im.style.mask = v <= 0 || v >= 1 ? 'none' : `linear-gradient(#000 ${a * 100}%,transparent ${(a + F) * 100}%)`;
-  p.walls[i].style.opacity = i ? v : 1;
+const put = (el, k, v) => { const s = el._s || (el._s = {}); if (s[k] !== v) { s[k] = v; el.style[k] = v; } }; // write only what changed
+/* reveal each layer from the head down. Only transforms move, so nothing is redrawn while scrolling */
+function paint(p) {
+  let top = 0; p.v.forEach((v, i) => { if (v >= 1) top = i; });
+  p.v.forEach((v, i) => { const l = p.lays[i], on = v > 0 && i >= top, mv = v > 0 && v < 1, y = mv ? (v - 1) * (1 + p.F[i]) * 100 : 0;
+    put(l, 'visibility', on ? 'visible' : 'hidden'); put(p.walls[i], 'visibility', on ? 'visible' : 'hidden'); put(p.walls[i], 'opacity', i ? Math.round(v * 500) / 500 : 1);
+    if (l._mv !== mv) { l._mv = mv; l.classList.toggle('mv', mv); }
+    if (on) { put(l, 'transform', mv ? `translate3d(0,${y / (1 + p.F[i])}%,0)` : 'none'); put(l.firstChild, 'transform', mv ? `translate3d(0,${-y}%,0)` : 'none'); } });
 }
+/* fade the photo edges once, into a canvas, instead of asking the browser to mask them on every frame */
+function bake(k, only) { const p = P[k]; p.imgs.forEach((im, i) => { if (im._b || (only && !only.includes(i))) return; im._b = 1; im.decode().then(async () => {
+  const w = im.naturalWidth, h = im.naturalHeight, t = Object.assign(document.createElement('canvas'), { width: w, height: h }), g = t.getContext('2d'); g.drawImage(im, 0, 0); g.globalCompositeOperation = 'destination-in';
+  const cut = (x, y, s) => { const q = g.createLinearGradient(0, 0, x, y); s.forEach(([o, v]) => q.addColorStop(o, `rgba(0,0,0,${v})`)); g.fillStyle = q; g.fillRect(0, 0, w, h); };
+  cut(w, 0, [[0, 0], [.09, 1], [.91, 1], [1, 0]]); cut(0, h, [[0, 0], [.022, 1], [1, 1]]);
+  const c = Object.assign(document.createElement('canvas'), { width: w, height: h }); c.getContext('bitmaprenderer').transferFromImageBitmap(await createImageBitmap(t)); t.width = 0; // a finished picture, not a live drawing surface
+  if (im.alt) { c.setAttribute('role', 'img'); c.setAttribute('aria-label', im.alt); } else c.setAttribute('aria-hidden', 'true');
+  c._b = 1; if (im._s) { c.style.transform = im.style.transform; c._s = { transform: im._s.transform }; } im.replaceWith(c); p.imgs[i] = c; }).catch(() => { im._b = 0; }); }); }
 
 /* ---------- opening story ---------- */
 const story = {
@@ -662,7 +680,7 @@ const story = {
     ['Detail', 'Then one detail', 'Frames that sit well on his face. One good detail does more than three.', 'Smartwatch', 'Try a matte band. The case should not hang beyond the edges of the wrist.', 27],
     ['Clothes', 'Then the clothes', 'A soft blue knit over an open white collar. Colour near the face, an easy fit everywhere else.', 'How it should fit', 'Keep a clean shoulder and the jacket sleeve at the wrist.', 21],
     ['After', 'Same person', 'Four decisions, all of them within reach. He just needed someone to say which ones.']] },
-  her: { b: 'cleo', cards: ['01', '05', '28', '12', '29'], spot: [0, [.66, .24], [.612, .135], [.66, .5], [.565, .345]], s: [
+  her: { b: 'cleo', cards: ['01', '05', '28', '12', '29'], spot: [0, [.66, .24], [.603, .2], [.66, .5], [.565, .345]], s: [
     ['Before', 'That was the fast version', 'Keep scrolling for the slow one. Her face and body stay exactly as they are.'],
     ['Hair', 'First, the hair', 'Her length stays. The shape around her face does the work, and the page shows her stylist where.', 'Front line', 'Set the part at your natural break. Start the face pieces below the chin so they tuck.', 5],
     ['Frames', 'Then the frames', 'Slim, dark and in proportion to her face.', 'Bridge', 'Choose the pair that stays put without touching your cheeks.', 28],
@@ -670,8 +688,8 @@ const story = {
     ['Detail', 'Then the finish', 'A little gold at the ear and neck. Finished, not dressed up.', 'Neck', 'Try a fine, adjustable chain that sits inside a V or open square neck.', 29],
     ['After', 'Same person', 'Four decisions, all of them within reach. She just needed someone to say which ones.']] }
 };
-const IN = 1, SEG = .76, stage = $('#stage'), card = $('#card'), wire = $('.wire path'), dot = $('.wire circle');
-const pos = { y: 0 }; let M = {}, shownStep = -2, loadTl;
+const IN = 1, SEG = .66, FULL = IN + SEG * 6 + .1, stage = $('#stage'), card = $('#card'), wire = $('.wire'), [wa, wb, dot] = wire.children;
+const pos = { y: 0 }; let M = {}, shownStep = -2, loadTl, R = {};
 function buildStage() {
   const d = story[who()]; shownStep = -2;
   card.innerHTML = d.cards.map((n, i) => `<div class="pg" style="z-index:${9 - i}"><img src="${page(d.b, n)}" width="1102" height="1558" alt="Sample guide ${i ? 'page ' + +n : 'cover'}" data-zoom tabindex="0" role="button"></div>`).join('');
@@ -679,16 +697,18 @@ function buildStage() {
   $('#cap').innerHTML = d.s.map(s => s[3] ? `<div><b>${s[3]}</b>${s[4]}<small>Page ${s[5]} of a sample guide</small></div>` : '<div></div>').join('');
   $('#steps').innerHTML = d.s.map((s, i) => `<li><button data-go="${i}">${s[0]}</button></li>`).join('');
   P[who()].panel.style.zIndex = 1; P[who() === 'him' ? 'her' : 'him'].panel.style.zIndex = 0;
+  R = { pg: $$('.pg', card), st: $$('#steps button'), say: [...$('#say').children], cap: [...$('#cap').children] }; R.pg.forEach(g => g.firstChild.decode().catch(() => { })); if (M.baked) bake(who());
   measure(); render();
 }
-$('#steps').onclick = e => { const b = e.target.closest('[data-go]'); if (b) goTo(stage.offsetTop + (IN + (+b.dataset.go + .55) * SEG) * innerHeight); };
+$('#steps').onclick = e => { const b = e.target.closest('[data-go]'); if (b) goTo(M.top + (IN + (+b.dataset.go + .5) * SEG) * M.unit); };
 function measure() {
   const st = $('.stage'), W = st.clientWidth, H = st.clientHeight, w = wide(), pad = parseFloat(getComputedStyle($('.hfoot')).left);
   const top = w ? Math.min(340, Math.max(270, W * .17 + 60)) : $('.act').getBoundingClientRect().bottom - st.getBoundingClientRect().top + 14;
   const low = w ? 0 : 300, sh = w ? H * .89 : H - low - 62, hh = Math.max(H - top, 220);
   const gw = w ? Math.min(290, Math.max(210, W * .185), H * .35) : 94, capB = Math.min(190, Math.max(112, H * .17));
-  M = { W, H, w, low, sh, hh, gw, pad, gh: gw * 1.4138,
-    cardIn: w ? { x: W - pad - gw, y: H - capB - 118 - gw * 1.4138 } : { x: W - pad - gw, y: H - low + 22 },
+  const top0 = topOf(stage);
+  M = { ...M, top: top0, unit: (stage.offsetHeight - H) / FULL, W, H, w, low, sh, hh, gw, pad, gh: gw * 1.4138,
+    cardIn: w ? { x: W - pad - gw, y: H - capB - 118 - gw * 1.4138 } : { x: W - pad - gw, y: H - low - 30 },
     cardHero: { k: w ? .82 : 1, x: W / 2 - gw * (w ? .41 : .5), y: H - gw * 1.4138 * (w ? .82 : 1) - (w ? 34 : 26) } };
   card.style.width = gw + 'px'; card.style.height = M.gh + 'px';
   $('#cap').style.cssText = `width:${gw}px;top:${M.cardIn.y + M.gh + 16}px`;
@@ -696,33 +716,39 @@ function measure() {
 }
 function render() {
   if (!M.W) return;
-  const me = who(), y = pos.y, e = ease(clamp(y / IN)), t = (y - IN) / SEG, n = y < IN * .86 ? -1 : clamp(Math.floor(t), 0, 5), d = story[me];
+  const me = who(), y = pos.y, e = ease(clamp(y / IN)), t = (y - IN) / SEG, n = y < IN * .86 ? -1 : clamp(Math.floor(t), 0, 5), d = story[me], L3 = (x, y) => `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`;
   for (const k in P) { const p = P[k], mine = k === me, left = k === 'him';
+    put(p.panel, 'visibility', !mine && e >= 1 ? 'hidden' : 'visible'); if (!mine && e >= 1) continue;
     const x = mine ? mix(left ? M.W * .25 : M.W * .75, M.W * (M.w ? .545 : .5), e) : mix(left ? M.W * .25 : M.W * .75, left ? -M.W * .02 : M.W * 1.02, e);
     const s = mix(M.hh / M.sh, 1, mine ? e : e * .5);
-    p.body.style.transform = `translate3d(${x - p.cx * p.bw * s}px,${-(mine ? M.low * e : 0)}px,0) scale(${s})`;
-    const cut = mine ? 50 - 50 * e : 50;
-    p.panel.style.clipPath = left ? `inset(0 ${cut}% 0 0)` : `inset(0 0 0 ${cut}%)`;
+    put(p.body, 'transform', `${L3(x - p.cx * p.bw * s, -(mine ? M.low * e : 0))} scale(${s.toFixed(5)})`);
+    const cut = M.W * (mine ? .5 - .5 * e : .5) * (left ? -1 : 1);
+    put(p.panel, 'transform', L3(cut, 0)); put(p.hold, 'transform', L3(-cut, 0));
     const back = 1 - ease(clamp((e - .3) / .5)); // the chosen one goes back to the start
-    p.imgs.forEach((_, i) => { if (!i) return sweep(p, 0, 1);
-      const seen = p.load[i]; if (!mine || y < .02) return sweep(p, i, mine ? seen : Math.max(seen, y > .02 ? 1 : 0));
-      const up = clamp((t - (i - .22)) / .46); sweep(p, i, calm ? (t >= i || back > .5 ? 1 : 0) : t > 0 ? up : back); });
+    p.v = p.imgs.map((_, i) => { if (!i) return 1; const seen = p.load[i]; if (!mine || y < .02) return mine ? seen : Math.max(seen, y > .02 ? 1 : 0);
+      const up = ease(clamp((t - (i - .3)) / .6)); return calm ? (t >= i || back > .5 ? 1 : 0) : t > -.3 + 1 ? up : t > 0 ? 0 : back; });
+    paint(p);
   }
-  gsap.set('.hero-copy', { autoAlpha: 1 - clamp(e / .4), y: -90 * e }); gsap.set('.hfoot', { autoAlpha: 1 - clamp(e / .2) });
-  $('.shade.a').style.opacity = 1 - e * .82; $('.shade.b').style.opacity = e;
-  $('.sheet').style.transform = `translateY(${100 - 100 * clamp((e - .1) / .8)}%)`;
+  put(R0.copy, 'opacity', 1 - clamp(e / .4)); put(R0.copy, 'visibility', e > .4 ? 'hidden' : 'visible'); put(R0.copy, 'transform', L3(0, -90 * e)); put(R0.foot, 'opacity', 1 - clamp(e / .2)); put(R0.foot, 'visibility', e > .2 ? 'hidden' : 'visible');
+  put(R0.a, 'opacity', 1 - e * .82); put(R0.b, 'opacity', e); put(R0.sheet, 'transform', `translate3d(0,${100 - 100 * clamp((e - .1) / .8)}%,0)`);
   // the guide travels with you and turns its own pages
   const c = M.cardHero, z = M.cardIn, gone = clamp((t - 4.9) / .3), enter = M.enter ?? 1;
-  card.style.transform = `translate(${mix(c.x, z.x, e)}px,${mix(c.y, z.y, e) + (1 - enter) * M.gh * 1.2 - Math.sin(e * Math.PI) * 40}px) scale(${mix(c.k, 1, e)}) rotate(${mix(-5, 0, e)}deg)`;
-  card.style.opacity = 1 - gone; card.style.visibility = gone === 1 ? 'hidden' : '';
-  $$('.pg', card).forEach((g, i) => { const f = i === 4 ? 0 : clamp((t - (i + .8)) / .42); g.style.transform = f ? `rotateY(${-118 * ease(f)}deg)` : ''; g.style.opacity = 1 - clamp((f - .55) / .4); g.style.visibility = f >= .99 ? 'hidden' : ''; });
-  if (M.w) { const s = clamp(Math.round(t - .35), 1, 4), f = d.spot[s], v = clamp((t - s - .08) / .25) * (1 - clamp((t - s - .74) / .12)), p = P[me];
-    const x1 = M.W * .545 + (f[0] - p.cx) * p.bw, y1 = M.H - M.sh * (1 - f[1]), x2 = z.x - 14, y2 = z.y + M.gh * .3;
-    wire.setAttribute('d', `M${x1} ${y1}L${mix(x1, x2, v)} ${mix(y1, y2, v)}`); dot.setAttribute('cx', x1); dot.setAttribute('cy', y1); wire.style.opacity = dot.style.opacity = v > .01 && t > .9 ? 1 : 0; }
-  $$('#steps button').forEach((b, i) => b.style.setProperty('--f', clamp(t - i)));
-  $('#steps').style.opacity = clamp((e - .75) / .2); $('#steps').style.visibility = e < .7 ? 'hidden' : '';
-  if (n !== shownStep) { shownStep = n; for (const id of ['say', 'cap']) [...$('#' + id).children].forEach((q, i) => q.classList.toggle('on', i === n)); $$('#steps button').forEach((b, i) => b.setAttribute('aria-current', i === n)); }
+  put(card, 'transform', `${L3(mix(c.x, z.x, e), mix(c.y, z.y, e) + (1 - enter) * M.gh * 1.2 - Math.sin(e * Math.PI) * 40)} scale(${mix(c.k, 1, e).toFixed(4)}) rotate(${mix(-5, 0, e).toFixed(3)}deg)`);
+  put(card, 'opacity', 1 - gone); put(card, 'visibility', gone === 1 ? 'hidden' : 'visible');
+  R.pg.forEach((g, i) => { const f = i === 4 ? 0 : clamp((t - (i + .7)) / .6); put(g, 'transform', f ? `rotateY(${(-118 * ease(f)).toFixed(2)}deg)` : 'none'); put(g, 'opacity', 1 - clamp((f - .58) / .38)); put(g, 'visibility', f >= .99 || i > t + 1.6 ? 'hidden' : 'visible'); });
+  // the line from him to the page: it stays attached and glides from hair to beard to glasses to clothes
+  const k = clamp(Math.floor(t + .3), 1, 4), q = ease(clamp((t - (k - .3)) / .6)), A = d.spot[Math.max(1, k - 1)], B = d.spot[k], v = ease(clamp((t - 1.02) / .34)) * (1 - ease(clamp((t - 4.66) / .24))), p = P[me];
+  if (v <= .002) put(wire, 'visibility', 'hidden'); else {
+    const fx = mix(A[0], B[0], q), fy = mix(A[1], B[1], q), x1 = M.W * (M.w ? .545 : .5) + (fx - p.cx) * p.bw, y1 = M.H - M.low - M.sh * (1 - fy);
+    const x3 = M.w ? z.x - 14 : z.x + M.gw - 20, y3 = M.w ? z.y + M.gh * .3 : z.y - 7, x2 = x3, y2 = M.w ? y3 : Math.min(y3 - 16, y1 + (x3 - x1) * .42);
+    const a1 = Math.hypot(x2 - x1, y2 - y1), a2 = M.w ? 0 : y3 - y2, run = v * (a1 + a2), g1 = Math.min(run, a1), g2 = Math.max(0, run - a1);
+    put(wire, 'visibility', 'visible'); put(dot, 'transform', `${L3(x1, y1)} scale(${Math.min(1, v * 4).toFixed(3)})`);
+    put(wa, 'transform', `${L3(x1, y1)} rotate(${Math.atan2(y2 - y1, x2 - x1).toFixed(5)}rad) scaleX(${(g1 / 100).toFixed(4)})`); put(wb, 'transform', `${L3(x2, y2)} rotate(90deg) scaleX(${(g2 / 100).toFixed(4)})`); }
+  R.st.forEach((b, i) => { const f = clamp(t - i).toFixed(4); if (b._f !== f) { b._f = f; b.style.setProperty('--f', f); } });
+  put(R0.steps, 'opacity', clamp((e - .75) / .2)); put(R0.steps, 'visibility', e < .7 ? 'hidden' : 'visible');
+  if (n !== shownStep) { shownStep = n; [R.say, R.cap].forEach(l => l.forEach((q, i) => q.classList.toggle('on', i === n))); R.st.forEach((b, i) => b.setAttribute('aria-current', i === n)); }
 }
+const R0 = { copy: $('.hero-copy'), foot: $('.hfoot'), a: $('.shade.a'), b: $('.shade.b'), sheet: $('.sheet'), steps: $('#steps') };
 function playHero() {
   loadTl && loadTl.kill(); const him = P.him, her = P.her;
   him.load = him.load.map((_, i) => i ? 0 : 1); her.load = her.load.map((_, i) => i ? 0 : 1); film.style.opacity = 0; M.enter = calm ? 1 : M.enter ?? 0;
@@ -795,10 +821,10 @@ async function turn(to) {
   if (who() !== mode) return;
   const f = document.createElement('div'); f.className = 'flip';
   f.innerHTML = fwd ? `<div>${leaf(a[1])}</div><div>${leaf(z[0])}</div>` : `<div>${leaf(z[1])}</div><div>${leaf(a[0])}</div>`;
-  if (!z[0]) f.lastChild.style.background = '#fff';
+  $$('div', f).forEach(q => q.append(document.createElement('s'))); const sh = $$('s', f);
   B.append(f); if (fwd) R.innerHTML = leaf(z[1]); else L.innerHTML = leaf(z[0]);
   B.classList.toggle('open', !!to);
-  await gsap.fromTo(f, { rotationY: fwd ? 0 : -180 }, { rotationY: fwd ? -180 : 0, duration: 1, ease: 'power2.inOut', onUpdate() { const p = this.progress(); f.style.setProperty('--d', Math.sin(p * Math.PI) * .16); } });
+  await gsap.fromTo(f, { rotationY: fwd ? 0 : -180 }, { rotationY: fwd ? -180 : 0, duration: 1.15, ease: 'sine.inOut', force3D: true, onUpdate() { const p = this.progress(); sh.forEach(q => q.style.opacity = Math.sin(p * Math.PI) * .16); } });
   f.remove(); if (who() === mode) done(); turning = false;
 }
 $('#prev').onclick = () => turn(at - 1); $('#next').onclick = () => turn(at + 1);
@@ -808,19 +834,19 @@ $('#thumbs').onclick = e => { const b = e.target.closest('[data-sp]'); b && turn
 const reader = $('#reader'), TURN = { list: [], shown: 0, now: -1, spread: -1, moved: 0 };
 function buildReader() {
   const d = bk(); TURN.list = d.sp.flatMap((s, i) => [s[0], s[1]].filter(Boolean).map(n => ({ n, i }))); TURN.shown = 0; TURN.now = TURN.spread = -1;
-  $('#dk').innerHTML = TURN.list.map((p, k) => `<figure style="z-index:${50 - k}"><img data-src="${page(d.b, p.n)}" width="1102" height="1558" alt="Sample guide ${p.n === '01' ? 'cover' : 'page ' + +p.n}" data-zoom tabindex="-1" role="button"></figure>`).join('');
+  $('#dk').innerHTML = TURN.list.map((p, k) => `<figure style="z-index:${50 - k}"><img data-src="${page(d.b, p.n)}" width="1102" height="1558" alt="Sample guide ${p.n === '01' ? 'cover' : 'page ' + +p.n}" data-zoom tabindex="-1" role="button"><s></s></figure>`).join(''); TURN.figs = $$('#dk figure'); TURN.shades = $$('#dk s'); TURN.v = 0;
   reader.style.setProperty('--n', TURN.list.length - 1); readerDraw();
 }
+const load = f => { const im = f.firstChild; if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; im.decode().catch(() => { }); } };
 const readerRaw = () => { const b = reader.getBoundingClientRect(), h = $('.rd').offsetHeight; return clamp(-b.top / Math.max(1, b.height - h)) * (TURN.list.length - 1); };
 function readerDraw() {
   if (wide()) return; const v = TURN.shown, now = Math.round(v), last = TURN.list.length - 1;
-  $$('#dk figure').forEach((f, i) => {
-    const d = v - i, t = ease(clamp((d - .14) / .72)), under = Math.min(3, Math.max(0, -d));
-    f.style.visibility = d > .97 || d < -3.4 ? 'hidden' : 'visible';
-    f.style.transform = d > 0 ? `rotateY(${-112 * t}deg)` : `translate(${under * 5}px,${under * 5}px)`;
-    f.style.opacity = d > 0 ? 1 - clamp((t - .62) / .34) : 1 - clamp(under - 2.4, 0, 1);
-    f.style.pointerEvents = i === now ? '' : 'none';
-    if (i <= now + 3) { const im = f.firstChild; if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } }
+  TURN.figs.forEach((f, i) => {
+    const d = v - i, on = d < .985 && d > -3.4; put(f, 'visibility', on ? 'visible' : 'hidden'); const nr = Math.abs(d) < 2; if (f._n !== nr) { f._n = nr; f.classList.toggle('nr', nr); }
+    if (i <= now + 4 && TURN.near) load(f); if (!on) return;
+    const t = .5 - .5 * Math.cos(Math.PI * clamp((d - .03) / .94)), under = Math.min(3, Math.max(0, -d));
+    put(f, 'transform', d > 0 ? `rotateY(${(-114 * t).toFixed(2)}deg)` : `translate3d(${(under * 5).toFixed(2)}px,${(under * 5).toFixed(2)}px,0)`);
+    put(f, 'opacity', d > 0 ? 1 - clamp((t - .66) / .3) : 1 - clamp(under - 2.4)); put(TURN.shades[i], 'opacity', d > 0 ? (t * .2).toFixed(3) : (Math.min(1, under) * .1).toFixed(3)); put(f, 'pointerEvents', i === now ? 'auto' : 'none');
   });
   $('#rdp').style.transform = `scaleX(${v / last})`;
   if (now !== TURN.now) {
@@ -829,11 +855,17 @@ function readerDraw() {
   }
 }
 addEventListener('scroll', () => TURN.moved = performance.now(), { passive: true });
+let fingers = 0; ['touchstart', 'touchend', 'touchcancel'].forEach(n => addEventListener(n, e => { fingers = e.touches.length; TURN.moved = performance.now(); }, { passive: true }));
 gsap.ticker.add((t, dt) => {
-  if (wide()) return; const b = reader.getBoundingClientRect(); if (b.top > innerHeight || b.bottom < 0) return;
-  const raw = readerRaw(), rest = performance.now() - TURN.moved > 130, to = rest || calm ? Math.round(raw) : raw, gap = to - TURN.shown; // at rest a half-turned page falls to its nearest side
-  if (Math.abs(gap) < .0008) { if (gap) { TURN.shown = to; readerDraw(); } return; }
-  TURN.shown = calm ? to : TURN.shown + gap * (1 - Math.exp(-dt / (rest ? 120 : 70))); readerDraw();
+  if (wide()) return; const b = reader.getBoundingClientRect();
+  if (!TURN.near && b.top < innerHeight * 2.5) { TURN.near = 1; readerDraw(); }
+  if (b.top > innerHeight || b.bottom < 0) return;
+  const raw = readerRaw(), base = Math.floor(raw), f = raw - base, rest = !fingers && performance.now() - TURN.moved > 170; // only once the finger is off and the page is still does a half-turned page fall to its nearest side
+  const to = rest || calm ? Math.round(raw) : base + mix(f, ease(f), .55);
+  if (calm) { if (TURN.shown !== to) { TURN.shown = to; readerDraw(); } return; }
+  if (Math.abs(to - TURN.shown) < .0006 && Math.abs(TURN.v) < .004) { if (TURN.shown !== to) { TURN.shown = to; TURN.v = 0; readerDraw(); } return; }
+  const h = Math.min(dt, 50) / 1000, w = rest ? 9 : 17, x = TURN.shown - to, k = Math.exp(-w * h), q = (TURN.v + w * x) * h; // a critically damped spring: starts soft, ends soft, never overshoots
+  TURN.v = (TURN.v - w * q) * k; TURN.shown = to + (x + q) * k; readerDraw();
 });
 const readerTo = i => goTo(topOf(reader) + clamp(i, 0, TURN.list.length - 1) / (TURN.list.length - 1) * (reader.offsetHeight - $('.rd').offsetHeight));
 { let x, y; const D = $('#deck'); // a sideways swipe also turns one page
@@ -910,8 +942,10 @@ $('#rail').addEventListener('input', e => { if (e.target.type === 'range') e.tar
 let dirAt = -1;
 function dirMark(i) { if (i === dirAt) return; dirAt = i; $$('#dir button').forEach((b, j) => b.setAttribute('aria-current', i === j)); const D = $('#dir'), b = $$('#dir button')[i]; if (b && D.scrollWidth > D.clientWidth) D.scrollTo({ left: b.offsetLeft - D.clientWidth / 2 + b.offsetWidth / 2, behavior: calm ? 'auto' : 'smooth' }); }
 const parts = $('#parts'), rail = $('#rail'); let railSpan = 0;
-function railSize() { if (!wide()) { parts.style.height = ''; rail.style.transform = ''; railSpan = 0; return; } railSpan = rail.scrollWidth - innerWidth; parts.style.height = railSpan + innerHeight + 'px'; }
-function railAt(x) { if (!railSpan) return; rail.style.transform = `translate3d(${-x}px,0,0)`; const mid = x + innerWidth * .5; let i = 0; $$('[data-pn]').forEach((p, j) => { if (p.offsetLeft < mid) i = j; }); dirMark(i); $$('.bgp').forEach(b => { const p = b.parentNode, k = clamp((p.offsetLeft + p.offsetWidth - x) / (innerWidth + p.offsetWidth)); b.style.transform = `scale(1.12) translateX(${(k - .5) * 7}%)`; }); }
+function railSize() { if (!wide()) { parts.style.height = ''; put(rail, 'transform', ''); railSpan = 0; return; } railSpan = rail.scrollWidth - innerWidth; parts.style.height = railSpan + innerHeight + 'px'; }
+let geo = [], bgs = [];
+function railGeo() { geo = $$('[data-pn]').map(p => p.offsetLeft); bgs = $$('.bgp').map(b => ({ b, l: b.closest('.pn').offsetLeft, w: b.closest('.pn').offsetWidth })); }
+function railAt(x) { if (!railSpan) return; put(rail, 'transform', `translate3d(${-Math.round(x * devicePixelRatio) / devicePixelRatio}px,0,0)`); const mid = x + innerWidth * .5; let i = 0; geo.forEach((l, j) => { if (l < mid) i = j; }); dirMark(i); bgs.forEach(({ b, l, w }) => { if (l > x + innerWidth || l + w < x) return; const k = clamp((l + w - x) / (innerWidth + w)); put(b, 'transform', `scale(1.12) translate3d(${((k - .5) * 7).toFixed(3)}%,0,0)`); }); }
 $('#dir').onclick = e => { const b = e.target.closest('[data-to]'); if (!b) return; const p = $(`[data-pn="${b.dataset.to}"]`); if (railSpan) goTo(topOf(parts) + clamp(p.offsetLeft - Math.max(0, (innerWidth - p.offsetWidth) / 2), 0, railSpan)); else rail.scrollTo({ left: p.offsetLeft - rail.offsetLeft - parseFloat(getComputedStyle(rail).paddingLeft), behavior: calm ? 'auto' : 'smooth' }); };
 rail.addEventListener('scroll', () => { if (railSpan) { rail.scrollLeft = 0; return; } const x = rail.scrollLeft + rail.clientWidth / 2; let i = 0; $$('[data-pn]').forEach((p, j) => { if (p.offsetLeft - rail.offsetLeft < x) i = j; }); dirMark(i); }, { passive: true });
 rail.addEventListener('focusin', e => { if (!railSpan || !e.target.matches(':focus-visible')) return; const p = e.target.closest('.pn'), r = e.target.getBoundingClientRect(); if (p && (r.left < 0 || r.right > innerWidth)) scrollTo(0, topOf(parts) + clamp(p.offsetLeft, 0, railSpan)); });
@@ -995,7 +1029,7 @@ function chrome() {
   $('#nav').classList.toggle('day', !$$('[data-wall]').some(s => { const b = s.getBoundingClientRect(); return b.top <= 34 && b.bottom > 34; }));
   $('#bar').classList.toggle('on', r('#stage').bottom < innerHeight * .4 && !hit('.price .btn') && !(!railSpan && r('#reader').top < innerHeight * .5 && r('#reader').bottom > innerHeight * .6) && !(!railSpan && r('.pin').top < innerHeight * .55 && r('.pin').bottom > innerHeight * .5) && r('#last').top > innerHeight * .8);
 }
-addEventListener('scroll', chrome, { passive: true });
+let dirty = 1; addEventListener('scroll', () => { dirty = 1; }, { passive: true }); gsap.ticker.add(() => { if (dirty) { dirty = 0; chrome(); } });
 
 /* ---------- him / her. ?for=her opens on her version, for ads ---------- */
 function show(w, first) {
@@ -1009,8 +1043,15 @@ $$('[data-set]').forEach(b => b.onclick = () => b.dataset.set !== who() && show(
 /* ---------- start ---------- */
 show(/^(her|women|woman|female)$/i.test(new URLSearchParams(location.search).get('for') || '') ? 'her' : 'him', true);
 const vh = () => innerHeight;
-gsap.to(pos, { y: () => (stage.offsetHeight - vh()) / vh(), ease: 'none', onUpdate: render, scrollTrigger: { trigger: stage, start: 'top top', end: 'bottom bottom', scrub: calm ? true : .55, invalidateOnRefresh: true, onRefresh: () => { measure(); render(); } } });
-const rp = { x: 0 }; ScrollTrigger.create({ trigger: parts, start: 'top top', end: 'bottom bottom', onUpdate: s => { if (!railSpan) return; calm ? railAt(s.progress * railSpan) : gsap.to(rp, { x: s.progress * railSpan, duration: .5, ease: 'power3.out', overwrite: true, onUpdate: () => railAt(rp.x) }); }, onRefresh: s => { rp.x = s.progress * railSpan; railAt(rp.x); } });
+const phone = matchMedia('(pointer:coarse)').matches, rp = { x: 0 }; let railTop = 0;
+const damp = (v, to, dt, tau) => { const g = to - v; return Math.abs(g) < tau * 4e-6 * (Math.abs(to) + 1) + 2e-4 ? to : v + g * (1 - Math.exp(-dt / tau)); };
+const stageAt = () => clamp((scrollY - M.top) / M.unit, 0, FULL);
+gsap.ticker.add((t, dt) => { // one gentle follow on top of the page's own scroll, tuned apart for wheel and finger
+  if (!M.W) return; dt = Math.min(dt, 50);
+  const y = stageAt(); if (y !== pos.y) { pos.y = calm ? y : damp(pos.y, y, dt, phone ? 85 : 60); render(); }
+  if (railSpan) { const x = clamp(scrollY - railTop, 0, railSpan); if (Math.abs(x - rp.x) > .05) { rp.x = calm ? x : damp(rp.x, x, dt, 60); if (Math.abs(x - rp.x) < .3) rp.x = x; railAt(rp.x); } }
+});
+ScrollTrigger.addEventListener('refresh', () => { measure(); railTop = topOf(parts); railGeo(); pos.y = stageAt(); render(); if (railSpan) { rp.x = clamp(scrollY - railTop, 0, railSpan); railAt(rp.x); } });
 ScrollTrigger.create({ trigger: '#last', start: 'top 40%', end: 'bottom bottom', scrub: true, onUpdate: s => lastAt(calm ? +(s.progress > .3) : s.progress), onRefresh: s => { lastFit(); lastAt(s.progress); } });
 ScrollTrigger.addEventListener('refreshInit', railSize);
 if (!calm) {
@@ -1024,7 +1065,7 @@ if (!calm) {
   await document.fonts.ready;
   if (!calm) $$('.rv').forEach(el => SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'ln', autoSplit: true, onSplit: s => gsap.from(s.lines, { yPercent: 112, duration: 1.05, stagger: .09, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }) }));
   await Promise.race([Promise.all([P.him.imgs[0], P.her.imgs[0]].map(i => i.decode().catch(() => { }))), new Promise(r => setTimeout(r, 1500))]);
-  measure(); M.enter = calm ? 1 : 0; render();
+  measure(); M.enter = calm ? 1 : 0; render(); M.baked = 1; bake('him'); bake('her', who() === 'her' ? null : [0, 4]);
   if (calm) { $('.veil').remove(); playHero(); }
   else { gsap.set('.hero-copy h1 i', { yPercent: 115 }); gsap.set('.sub,.act', { opacity: 0, y: 18 });
     gsap.timeline({ onStart: playHero }).to('.veil b', { opacity: 0, duration: .25 }).to('.veil i:first-child', { yPercent: -101, duration: .85, ease: 'power3.inOut' }, .1).to('.veil i:nth-child(2)', { yPercent: 101, duration: .85, ease: 'power3.inOut' }, .1).to('.hero-copy h1 i', { yPercent: 0, duration: 1, stagger: .12, ease: 'power3.out' }, .55).to('.sub,.act', { opacity: 1, y: 0, duration: .8, stagger: .1, ease: 'power3.out' }, .95).set('.veil', { display: 'none' }); }
